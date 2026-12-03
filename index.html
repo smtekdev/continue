@@ -1960,6 +1960,269 @@
             }
         }
 
+        /* ===== Responsive layer (added; desktop design unchanged) ===== */
+        html {
+            -webkit-text-size-adjust: 100%
+        }
+
+        body {
+            overflow-wrap: break-word
+        }
+
+        .nv a {
+            min-height: 44px
+        }
+
+        /* large tablets / small laptops */
+        @media(max-width:1100px) {
+            .brg-in {
+                gap: 44px !important
+            }
+
+            .ft-grid {
+                grid-template-columns: 1fr 1fr !important;
+                gap: 40px !important
+            }
+        }
+
+        /* tablets and below */
+        @media(max-width:980px) {
+            .brg-in {
+                grid-template-columns: 1fr !important;
+                gap: 40px !important;
+                padding: 0 22px !important
+            }
+
+            #bridge {
+                padding: 76px 0 !important
+            }
+
+            .ft-wrap {
+                padding: 0 22px !important
+            }
+
+            footer[style] {
+                padding: 60px 0 28px !important
+            }
+
+            .sec-h {
+                margin-bottom: 36px
+            }
+
+            .stk {
+                width: calc(100% - 44px);
+                margin-left: 0
+            }
+        }
+
+        /* hero on tablets/phones: text on top, map in its own band, info card underneath (never covering the map) */
+        @media(max-width:980px) {
+            .hero2 {
+                min-height: 0;
+                padding: 40px 0 580px
+            }
+
+            .pin {
+                z-index: 2
+            }
+
+            .pop {
+                bottom: 16px !important;
+                max-width: 520px;
+                margin: 0 auto
+            }
+        }
+
+        /* ship cutaway scrolls sideways on narrow screens: add a cue */
+        @media(max-width:800px) {
+            .shw {
+                -webkit-overflow-scrolling: touch;
+                overscroll-behavior-x: contain
+            }
+
+            .shw::after {
+                content: "Swipe to explore the ship \2192";
+                display: block;
+                margin-top: 10px;
+                text-align: center;
+                font: 500 13px Inter, sans-serif;
+                color: #9fb6ca;
+                position: sticky;
+                left: 0
+            }
+        }
+
+        /* phones */
+        @media(max-width:600px) {
+            body {
+                font-size: 16px
+            }
+
+            section {
+                padding: 60px 0
+            }
+
+            #bridge {
+                padding: 60px 0 !important
+            }
+
+            .w,
+            .brg-in,
+            .ft-wrap {
+                padding-left: 18px !important;
+                padding-right: 18px !important
+            }
+
+            .tb {
+                padding: 8px 18px
+            }
+
+            .top .logo img {
+                height: 46px
+            }
+
+            .nv {
+                padding: 8px 18px 18px;
+                max-height: calc(100vh - 70px);
+                max-height: calc(100dvh - 70px);
+                overflow-y: auto
+            }
+
+            .btn {
+                padding: 13px 22px
+            }
+
+            .qform {
+                padding: 22px 18px !important
+            }
+
+            .qrow {
+                grid-template-columns: 1fr !important;
+                gap: 14px !important;
+                margin-bottom: 14px !important
+            }
+
+            .qform input,
+            .qform select,
+            .qform textarea,
+            #ml input {
+                font-size: 16px !important
+            }
+
+            #ml input {
+                min-width: 0 !important;
+                flex: 1 1 100% !important
+            }
+
+            #ml .btn,
+            #ml button {
+                width: 100%
+            }
+
+            .brl>div[style*="padding: 26px"] {
+                padding: 18px !important;
+                letter-spacing: .5px !important
+            }
+
+            .brl b[style*="font-size: 24px"] {
+                font-size: 21px !important
+            }
+
+            .ft-grid {
+                grid-template-columns: 1fr !important;
+                gap: 32px !important;
+                margin-bottom: 36px !important
+            }
+
+            .ft-bot {
+                flex-direction: column;
+                align-items: flex-start !important;
+                gap: 14px !important
+            }
+
+            .ft-bot>div {
+                flex-wrap: wrap;
+                gap: 14px 24px !important
+            }
+
+            .stk {
+                height: 310px;
+                margin-bottom: 70px
+            }
+
+            .pcd {
+                padding: 22px 20px
+            }
+
+            .pcd blockquote {
+                font-size: 18px
+            }
+
+            .stw {
+                gap: 18px 14px
+            }
+
+            .st {
+                width: calc(50% - 7px)
+            }
+
+            .st div {
+                padding: 0 12px
+            }
+
+            .st b {
+                font-size: clamp(15px, 5vw, 22px)
+            }
+
+            .st span {
+                font-size: 12.5px
+            }
+
+            .acts .btn {
+                flex: 1 1 100%;
+                text-align: center
+            }
+        }
+
+        /* small phones */
+        @media(max-width:360px) {
+            .w,
+            .brg-in,
+            .ft-wrap {
+                padding-left: 14px !important;
+                padding-right: 14px !important
+            }
+
+            .top .logo img {
+                height: 40px
+            }
+
+            .btn {
+                padding: 12px 16px
+            }
+        }
+
+        /* short landscape phones: don't force a full-height hero */
+        @media(max-height:520px) and (orientation:landscape) {
+            .hero2 {
+                min-height: 0
+            }
+        }
+
+        /* touch devices: no hover tilt, bigger tap targets */
+        @media(hover:none) {
+            .tc {
+                transform: none !important
+            }
+        }
+
+        /* very large screens */
+        @media(min-width:1700px) {
+            .tb {
+                max-width: 1440px
+            }
+        }
+
         @media(prefers-reduced-motion:reduce) {
             * {
                 animation: none !important;
@@ -2236,11 +2499,11 @@
 
         <section class="brg dk" id="bridge"
             style="padding: 110px 0; background: linear-gradient(180deg, #0a2036, #102B46); color: #d3dfea;">
-            <div class="w"
+            <div class="w brg-in"
                 style="max-width: 1180px; margin: 0 auto; padding: 0 40px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 70px; align-items: center;">
 
                 <!-- LEFT COLUMN -->
-                <div class="rv" style="display: flex; flex-direction: column; justify-content: center;">
+                <div class="rv brl" style="display: flex; flex-direction: column; justify-content: center;">
                     <h2
                         style="font-family: 'Playfair Display', Georgia, serif; color: #fff; font-size: clamp(32px, 4vw, 54px); line-height: 1.12; margin-bottom: 14px;">
                         Call the bridge</h2>
@@ -2255,9 +2518,9 @@
                         style="background: #07131f; border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 12px; padding: 26px; font-family: ui-monospace, Menlo, monospace; color: #ffd27a; letter-spacing: 1.5px; box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.6); margin-bottom: 40px;">
                         <div
                             style="display: flex; align-items: center; gap: 10px; margin-bottom: 14px; font-family: Inter, sans-serif; font-weight: 600; font-size: 16px; color: #fff;">
-                            <i
+                            <i id="ond"
                                 style="width: 12px; height: 12px; border-radius: 50%; background: #5fd68a; box-shadow: 0 0 0 0 rgba(95, 214, 138, 0.7); display: inline-block;"></i>
-                            <span>Our office is open now</span>
+                            <span id="ons">Our office is open now</span>
                         </div>
                         <div
                             style="display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.1);">
@@ -2300,13 +2563,13 @@
 
                 <!-- RIGHT COLUMN (FORM) -->
                 <div class="rv">
-                    <form id="qf" novalidate
+                    <form id="qf" class="qform" novalidate
                         style="background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 16px; padding: 36px; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 20px 40px rgba(0,0,0,0.2);">
                         <h3
                             style="font-family: 'Playfair Display', serif; font-size: 26px; margin-bottom: 20px; color: #fff; font-weight: 600;">
                             Request a quote</h3>
 
-                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px;">
+                        <div class="qrow" style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px;">
                             <label
                                 style="display: block; font-family: Inter, sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: #b9c9d8;">
                                 Name
@@ -2321,7 +2584,7 @@
                             </label>
                         </div>
 
-                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px;">
+                        <div class="qrow" style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px;">
                             <label
                                 style="display: block; font-family: Inter, sans-serif; font-weight: 600; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: #b9c9d8;">
                                 Phone (optional)
@@ -2370,10 +2633,10 @@
             </div>
 
             <!-- Wider Container (1280px to match your header) -->
-            <div style="max-width: 1280px; margin: 0 auto; padding: 0 40px;">
+            <div class="ft-wrap" style="max-width: 1280px; margin: 0 auto; padding: 0 40px;">
 
                 <!-- Top Row: 4 Columns for a more "corporate" spread -->
-                <div style="display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 50px; margin-bottom: 60px;">
+                <div class="ft-grid" style="display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 50px; margin-bottom: 60px;">
 
                     <!-- Column 1: Logo & About -->
                     <div>
@@ -2488,7 +2751,7 @@
 
                 <!-- Bottom Row: Copyright & Legal -->
                 <div
-                    style="border-top: 1px solid rgba(16,43,70,.08); padding-top: 30px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;">
+                    style="border-top: 1px solid rgba(16,43,70,.08); padding-top: 30px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;" class="ft-bot">
                     <p style="font-size: 14px; color: #8ba3b8; margin: 0;">
                         &copy; 2026 Continuing Education, Inc. All rights reserved.
                     </p>
@@ -2583,7 +2846,7 @@
         var LE = [[-100, 45, 32, 20], [-120, 60, 25, 10], [-150, 64, 16, 8], [-102, 22, 12, 9], [-86, 14, 9, 4], [-42, 72, 16, 10], [-70, 52, 14, 12], [-60, -8, 18, 16], [-67, -33, 7, 22], [10, 50, 22, 12], [20, 65, 12, 8], [-3, 40, 9, 6], [14, 42, 5, 7], [18, 15, 32, 22], [25, -15, 18, 22], [90, 55, 50, 18], [95, 35, 38, 18], [78, 20, 10, 12], [105, 12, 10, 10], [138, 37, 4, 7], [50, 28, 12, 10], [115, -3, 14, 5], [125, -2, 10, 4], [134, -25, 20, 12], [172, -42, 4, 6], [-2, 54, 3, 5], [-19, 65, 4, 2], [47, -19, 3, 6]];
         function land(lo, la) {for (var i = 0; i < LE.length; i++) {var e = LE[i], a = (lo - e[0]) / e[2], b = (la - e[1]) / e[3]; if (a * a + b * b <= 1) return 1} return 0}
         var DT = []; for (var la = 78; la >= -58; la -= 3.5)for (var lo = -180; lo < 180; lo += 3.5)DT.push([lo, la, land(lo, la)]);
-        var MC = $('#mp'), G = MC.getContext('2d'), BW, BH, WM, HM, L0, T0, DP = 1, mob = false, vis = true, dB = [], cam = {cx: 0, cy: 0, s: 1, ax: 0, ay: 0}, tg = cam, pm = {x: -999, y: -999}, rip = [], trail = [], lastUser = 0, lastSel = 0, cur = -1, rt = null, lastRt = null, shipP = [0, 0], ang = 0, flip = 1, pinEls = [], last = 0;
+        var MC = $('#mp'), G = MC.getContext('2d'), BW, BH, WM, HM, L0, T0, DP = 1, mob = false, vis = true, dB = [], cam = {cx: 0, cy: 0, s: 1, ax: 0, ay: 0}, tg = cam, pm = {x: -999, y: -999}, rip = [], trail = [], lastUser = 0, lastSel = 0, cur = -1, rt = null, lastRt = null, shipP = [0, 0], ang = 0, flip = 1, pinEls = [], last = 0, bandT = 0, bandB = 0;
         var hq = document.createElement('div'); hq.className = 'pin hq'; hq.innerHTML = '<button tabindex="-1" aria-hidden="true"></button><span>St. Petersburg, FL (home port)</span>'; $('#board').appendChild(hq);
         HD.forEach(function (d, i) {var e = document.createElement('div'); e.className = 'pin'; e.innerHTML = '<button type="button" data-p="' + i + '" aria-label="Sail to ' + d[0] + '"></button><span>' + d[0] + '</span>'; $('#board').appendChild(e); pinEls.push(e)});
         function P(lo, la) {return [L0 + (lo + 180) / 360 * WM, T0 + (80 - la) / 140 * HM]}
@@ -2592,14 +2855,15 @@
         function Q(t, a, c, b) {var u = 1 - t; return [u * u * a[0] + 2 * u * t * c[0] + t * t * b[0], u * u * a[1] + 2 * u * t * c[1] + t * t * b[1]]}
         function aim(i, snap) {
             var oy = T0 + HM / 2, p = i >= 0 ? P(HD[i][4], HD[i][5]) : null;
-            if (mob) tg = p ? {cx: p[0], cy: p[1], s: 3, ax: BW / 2, ay: BH * .55} : {cx: BW / 2, cy: oy, s: 1.7, ax: BW / 2, ay: oy};
+            if (mob) tg = p ? {cx: BW / 2 + (p[0] - BW / 2) * .55, cy: oy + (p[1] - oy) * .55, s: 1.3, ax: BW / 2, ay: oy} : {cx: BW / 2, cy: oy, s: 1.05, ax: BW / 2, ay: oy};
             else tg = p ? {cx: BW / 2 + (p[0] - BW / 2) * .4, cy: oy + (p[1] - oy) * .4, s: 1.22, ax: BW / 2, ay: oy} : {cx: BW / 2, cy: oy, s: 1, ax: BW / 2, ay: oy};
             if (snap) cam = Object.assign({}, tg)
         }
         function popHTML(i) {var d = HD[i], l = hm(d), u = l.filter(function (p) {return p[7] >= iso()})[0] || l[0]; return '<small>' + l.length + (l.length == 1 ? ' sailing' : ' sailings') + '</small><h3>' + d[0] + '</h3>' + (u ? '<div class="nd2">Next sailing: ' + u[6] + '</div><p class="tt">' + u[0] + '</p><p class="mt">' + u[2] + '</p><div class="acts"><button type="button" class="btn b-navy" data-i="' + u.id + '">Details</button><button type="button" class="btn b-line" data-g="' + i + '">All sailings →</button></div>' : '<p>Sailings coming soon.</p>')}
         function showPop(i) {pinEls.forEach(function (e, k) {e.classList.toggle('on', k == i)}); $('#pop').innerHTML = popHTML(i); $('#pop').classList.add('on')}
         function size() {
-            var r = $('#board').getBoundingClientRect(); BW = r.width; BH = r.height; DP = Math.min(devicePixelRatio || 1, 2); MC.width = BW * DP; MC.height = BH * DP; G.setTransform(DP, 0, 0, DP, 0, 0); mob = BW < 800; WM = Math.min(BW, BH * .74 * 360 / 140); HM = WM * 140 / 360; L0 = (BW - WM) / 2; T0 = BH * .6 - HM / 2 + (mob ? 0 : 26);
+            var r = $('#board').getBoundingClientRect(); BW = r.width; BH = r.height; DP = Math.min(devicePixelRatio || 1, 2); MC.width = BW * DP; MC.height = BH * DP; G.setTransform(DP, 0, 0, DP, 0, 0); mob = matchMedia('(max-width:980px)').matches; WM = Math.min(BW, BH * .74 * 360 / 140); HM = WM * 140 / 360; L0 = (BW - WM) / 2; T0 = BH * .6 - HM / 2 + (mob ? 0 : 26);
+            if (mob) {var hwr = $('.hw').getBoundingClientRect(); bandT = hwr.bottom - r.top + 16; bandB = Math.max(bandT + 220, BH - 16 - 350); T0 = (bandT + bandB) / 2 - HM / 2}
             dB = DT.map(function (d) {var p = P(d[0], d[1]); return [p[0], p[1], d[2]]}); rt = null; lastRt = null; trail = [];
             if (cur >= 0) {shipP = P(HD[cur][4], HD[cur][5]); aim(cur, true); showPop(cur)} else {shipP = P(HOME[0], HOME[1]); aim(-1, true)}
         }
@@ -2630,7 +2894,7 @@
             }
             if (lastRt) {var tt = Math.min((now - lastRt.t0) / lastRt.dur, 1), te = tt < .5 ? 2 * tt * tt : 1 - Math.pow(-2 * tt + 2, 2) / 2; G.lineWidth = 2; G.setLineDash([8, 6]); G.lineDashOffset = -now / 40; G.strokeStyle = 'rgba(196,163,106,' + (lastRt.done ? .55 : .95) + ')'; G.beginPath(); for (var n = 0; n <= 40; n++) {var m = Q(te * n / 40, lastRt.a, lastRt.c, lastRt.b), sm = S(m); n ? G.lineTo(sm[0], sm[1]) : G.moveTo(sm[0], sm[1])} G.stroke(); G.lineDashOffset = 0}
             G.setLineDash([]); trail = trail.filter(function (q) {return now - q.t < 1800}); trail.forEach(function (q) {var s = S([q.x, q.y]); G.fillStyle = 'rgba(255,255,255,' + .55 * (1 - (now - q.t) / 1800) + ')'; G.beginPath(); G.arc(s[0], s[1], 2.4, 0, 6.283); G.fill()});
-            var hs0 = S(H0); hq.style.transform = 'translate(' + hs0[0] + 'px,' + hs0[1] + 'px)'; HD.forEach(function (d, i) {var s = S(P(d[4], d[5])); pinEls[i].style.transform = 'translate(' + s[0] + 'px,' + s[1] + 'px)'});
+            var hs0 = S(H0); hq.style.transform = 'translate(' + hs0[0] + 'px,' + hs0[1] + 'px)'; hq.style.visibility = (!mob || (hs0[1] > bandT && hs0[1] < bandB && hs0[0] > 6 && hs0[0] < BW - 6)) ? '' : 'hidden'; HD.forEach(function (d, i) {var s = S(P(d[4], d[5])); pinEls[i].style.transform = 'translate(' + s[0] + 'px,' + s[1] + 'px)'; if (mob) pinEls[i].style.visibility = (s[1] > bandT && s[1] < bandB && s[0] > 6 && s[0] < BW - 6) ? '' : 'hidden'; else pinEls[i].style.visibility = ''});
             var ss = S(shipP); $('#vsl').style.transform = 'translate(' + ss[0] + 'px,' + ss[1] + 'px) rotate(' + (ang + Math.sin(now / 500) * .04) + 'rad) scaleX(' + flip + ')';
             if (cur >= 0 && $('#pop').classList.contains('on') && !mob) {var ps = S(P(HD[cur][4], HD[cur][5])), l = ps[0] + 26; if (l + 300 > BW - 10) l = ps[0] - 26 - 300; $('#pop').style.left = Math.max(10, l) + 'px'; $('#pop').style.top = Math.max(80, Math.min(BH - $('#pop').offsetHeight - 130, ps[1] - 30)) + 'px'}
         }
